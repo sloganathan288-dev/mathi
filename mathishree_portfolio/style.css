@@ -54,3 +54,29 @@ body{background:var(--paper);color:var(--ink)}
 .contact{background:linear-gradient(125deg,#c8a0ff,#a977e4 55%,#8853c4);color:#1a1027}.contact:before{color:rgba(35,14,58,.08)}.contact .section-kicker{color:#42205f}.contact-overline{color:#45245f}.contact h2{color:#1a1027}.contact h2 em{color:#f8edff}.contact-content>p:not(.contact-overline){color:#38204d}.button-light{background:#1a1027;color:#f8edff}.button-light:hover{background:#fff;color:#1a1027}.social-links a{border-color:#543078;color:#26143b}
 .footer{background:#0b0612;color:#a99ab9}.footer-brand{color:#f7f2ff}.footer-brand .brand-mark{background:#bd91ff;color:#160d25}.footer-social a,.back-top{color:#d1c2e0}.copyright{color:#8a789b}
 @media(max-width:720px){.nav{background:rgba(16,9,29,.98);border-color:rgba(220,194,255,.15)}.menu-toggle span{background:#f7f2ff}.hero{background:radial-gradient(ellipse at 50% 70%,rgba(123,68,179,.23),transparent 48%),#10091d}.skills{background:linear-gradient(180deg,#10091d,#1b1029 52%,#10091d)}}
+
+/* Animated purple entrance preloader */
+body.is-loading{overflow:hidden}
+.preloader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#32194c 0%,#1b0d2b 38%,#0b0612 78%);color:#f7f2ff;transition:opacity .75s cubic-bezier(.7,0,.2,1),visibility .75s}
+.preloader:before,.preloader:after{content:"";position:absolute;width:min(75vw,650px);aspect-ratio:1;border:1px solid rgba(189,145,255,.12);border-radius:50%;animation:loaderPulse 3.2s ease-in-out infinite}
+.preloader:after{width:min(95vw,850px);animation-delay:-1.6s;opacity:.5}
+.preloader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-core{position:relative;z-index:2;width:88px;height:88px;display:grid;place-items:center;border-radius:28px;background:linear-gradient(145deg,#e1c7ff,#9b65d4);color:#1a1027;font:700 48px var(--display);box-shadow:0 0 35px rgba(189,145,255,.55),0 0 100px rgba(164,105,225,.22);animation:loaderBob 1.8s ease-in-out infinite,loaderGlow 2.2s ease-in-out infinite}
+.loader-orbit{position:absolute;width:160px;height:160px;border:1px solid rgba(210,174,255,.65);border-radius:50%;transform:scaleY(.45) rotate(-30deg);animation:loaderSpin 3.4s linear infinite}
+.loader-orbit:before{content:"";position:absolute;width:9px;height:9px;top:10px;left:25px;border-radius:50%;background:#e6caff;box-shadow:0 0 18px #d0a1ff}
+.loader-orbit-two{width:205px;height:205px;border-style:dashed;opacity:.45;transform:scaleY(.45) rotate(38deg);animation-duration:6s;animation-direction:reverse}
+.loader-name{position:relative;z-index:2;margin-top:42px;font:600 16px var(--mono);letter-spacing:5px;color:#f6edff}
+.loader-name span{color:#bd91ff}
+.loader-caption{position:relative;z-index:2;margin-top:12px;font:9px var(--mono);letter-spacing:2px;color:#ad94c7}
+.loader-track{position:relative;z-index:2;width:190px;height:2px;margin-top:34px;background:rgba(220,194,255,.16);overflow:hidden}
+.loader-track span{display:block;width:45%;height:100%;background:linear-gradient(90deg,#9d65d9,#ead7ff);box-shadow:0 0 14px #bd91ff;animation:loaderProgress 1.45s ease-in-out infinite}
+.loader-percent{position:relative;z-index:2;margin-top:13px;font:8px var(--mono);letter-spacing:1.5px;color:#927ca8}
+.loader-percent span{color:#d7b7ff;margin-left:7px;animation:loaderTwinkle 1s ease-in-out infinite alternate}
+@keyframes loaderSpin{to{transform:scaleY(.45) rotate(330deg)}}
+@keyframes loaderBob{50%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes loaderGlow{50%{box-shadow:0 0 55px rgba(189,145,255,.8),0 0 125px rgba(164,105,225,.35)}}
+@keyframes loaderProgress{0%{transform:translateX(-110%)}100%{transform:translateX(340%)}}
+@keyframes loaderPulse{50%{transform:scale(1.08);opacity:.35}}
+@keyframes loaderTwinkle{to{opacity:.35;transform:rotate(45deg)}}
+@media(max-width:600px){.loader-core{width:76px;height:76px;font-size:41px}.loader-orbit{width:140px;height:140px}.loader-orbit-two{width:180px;height:180px}}
+@media(prefers-reduced-motion:reduce){.loader-core,.loader-orbit,.loader-orbit-two,.loader-track span,.preloader:before,.preloader:after{animation:none!important}.loader-track span{width:100%}}

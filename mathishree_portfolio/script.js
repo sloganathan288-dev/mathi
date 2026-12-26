@@ -1,4 +1,20 @@
 (() => {
+  // Entrance animation: keep the cover for a short beat and until page assets finish loading.
+  const preloader = document.getElementById('preloader');
+  if (preloader) {
+    const startedAt = performance.now();
+    const dismiss = () => {
+      const wait = Math.max(0, 1700 - (performance.now() - startedAt));
+      setTimeout(() => {
+        preloader.classList.add('is-done');
+        document.body.classList.remove('is-loading');
+        setTimeout(() => preloader.remove(), 850);
+      }, wait);
+    };
+    if (document.readyState === 'complete') dismiss();
+    else window.addEventListener('load', dismiss, { once: true });
+  }
+
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const glow = document.querySelector('.cursor-glow');
   const portrait = document.querySelector('.portrait-frame');
